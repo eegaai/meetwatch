@@ -1,0 +1,13 @@
+{
+  "provider": "deepgram",
+  "deepgram": {
+    "model": "nova-3",
+    "language": "en",
+    "_pricesNote": "US$ per hour, measured from Deepgram's own usage records on 2026-12-09. Deepgram may change them.",
+    "pricePerHourUSD": 0.296,
+    "diarizePricePerHourUSD": 0.114,
+    "filePricePerHourUSD": 0.262,
+    "fileDiarizePricePerHourUSD": 0,
+    "keytermPricePerHourUSD": 0.08
+  }
+}

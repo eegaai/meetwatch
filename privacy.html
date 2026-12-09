@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeetWatch — Privacy policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #FBF9F6; color: #171616; font: 16px/1.65 Jost, Arial, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { font: 600 40px/1.1 "Cormorant Garamond", Georgia, serif; margin: 0 0 6px; }
+    h2 { font: 600 24px/1.2 "Cormorant Garamond", Georgia, serif; margin: 32px 0 8px; color: #8E6A22; }
+    p, li { color: #2B2826; }
+    .muted { color: #6F675D; }
+    a { color: #8E6A22; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>MeetWatch privacy policy</h1>
+  <p class="muted">Last updated 9 December 2026 (calendar added)</p>
+
+  <p>MeetWatch is a private meeting assistant used by its owner only. It listens to meetings the owner
+  chooses to capture, shows live captions and insights, and writes meeting notes. This page explains what
+  data MeetWatch handles and how.</p>
+
+  <h2>Audio</h2>
+  <p>Audio is streamed to a speech-to-text service to produce captions and is never saved by MeetWatch —
+  not to disk, a database, logs or browser storage. MeetWatch asks the speech service not to keep it.</p>
+
+  <h2>Transcripts, notes and insights</h2>
+  <p>Transcripts, meeting notes, insights and the owner's "People book" (names and email addresses the owner
+  has sent recaps to) are stored in the owner's private database, protected so that only the owner's
+  signed-in account can access them. Text is sent to Anthropic's Claude to write notes, insights and email drafts.</p>
+
+  <h2>Google account data (Gmail, Calendar and Contacts)</h2>
+  <ul>
+    <li>MeetWatch uses Google sign-in to identify the owner, and — only if the owner connects a Gmail account —
+      the <strong>gmail.send</strong> permission to send email from that account.</li>
+    <li>It is used only to send (1) follow-up emails the owner has reviewed and approved by pressing Send, and
+      (2) the owner's weekly digest, sent to the owner's own address.</li>
+    <li>MeetWatch cannot and does not read, search or delete any email.</li>
+    <li>With the <strong>calendar.events</strong> permission, MeetWatch adds an event to the owner's own calendar
+      only when the owner fills in "Add to calendar" and presses Add. It does not read, change or delete any other
+      calendar events, and it never invites anyone. It also checks which event is on right now, to offer its guests
+      as the meeting's people.</li>
+    <li>With the <strong>contacts.readonly</strong> and <strong>contacts.other.readonly</strong> permissions,
+      MeetWatch looks up names and email addresses matching what the owner types, to suggest them. Contacts are looked
+      up live and are not copied or stored.</li>
+    <li>The access key Google provides is stored on MeetWatch's server only, never in the app page, and is
+      deleted (and revoked at Google) when the owner disconnects the account.</li>
+    <li>Google user data is not sold, shared with third parties, used for advertising, or used to train AI models.</li>
+  </ul>
+  <p>MeetWatch's use and transfer of information received from Google APIs adheres to the
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+  including the Limited Use requirements.</p>
+
+  <h2>Deleting data</h2>
+  <p>The owner can delete notes and meetings in MeetWatch at any time, disconnect Gmail accounts in Settings,
+  and remove MeetWatch's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
+  <p class="muted"><a href="./">Back to MeetWatch</a></p>
+</main>
+</body>
+</html>

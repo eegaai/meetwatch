@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MeetWatch</title>
+  <!-- Brand fonts (Krishnai brand kit): Cormorant Garamond for headings, Jost for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <!-- Phone home-screen app -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MeetWatch">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#FBF9F6">
+</head>
+<body data-session="idle">
+  <!-- Icons (Lucide style), used as <svg class="i"><use href="#i-…"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-transcript" viewBox="0 0 24 24"><path d="M4 6h16M4 10h12M4 14h16M4 18h9"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M10 10a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M12 16.2v.1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  </svg>
+
+  <!-- ===== Sign-in ===== -->
+  <main id="signin-view" class="signin" hidden>
+    <div class="signin-card">
+      <h1 class="wordmark">MeetWatch</h1>
+      <p>Your private meeting assistant.</p>
+      <button id="signin" class="btn primary lg">Sign in with Google</button>
+      <p id="signin-error" class="error" role="alert"></p>
+    </div>
+  </main>
+
+  <!-- ===== The app ===== -->
+  <div id="app-view" hidden>
+    <header class="top">
+      <div class="top-in">
+        <span class="wordmark">MeetWatch</span>
+        <nav class="tabs" aria-label="Sections">
+          <button class="tab active" data-tab="meeting">Meeting</button>
+          <button class="tab" data-tab="brain">Brain</button>
+          <button class="tab" data-tab="actions">Actions</button>
+        </nav>
+        <div class="top-right">
+          <div class="pop-wrap">
+            <button id="cost" class="chip" aria-expanded="false" title="This meeting's cost — click for the breakdown">
+              <svg class="i"><use href="#i-coin"/></svg><span id="cost-total">US$0.000</span>
+            </button>
+            <div class="popover cost-pop" id="cost-pop" hidden>
+              <div class="pop-h">This meeting's cost</div>
+              <table id="cost-breakdown" class="cost-breakdown"></table>
+            </div>
+          </div>
+          <div class="pop-wrap">
+            <button id="settings-button" class="icon-btn" aria-expanded="false" aria-label="Meeting settings" title="Meeting settings">
+              <svg class="i"><use href="#i-sliders"/></svg>
+            </button>
+            <div class="popover settings-pop" id="settings-pop" hidden>
+              <div class="pop-h">Meeting settings</div>
+              <label class="set-row">Live model <small>Ask and insights</small>
+                <select id="live-model"></select></label>
+              <label class="set-row">Notes model <small>End-of-meeting notes</small>
+                <select id="notes-model"></select></label>
+              <label class="set-row">Insights every
+                <select id="insight-interval">
+                  <option value="1">1 min</option>
+                  <option value="2">2 min</option>
+                  <option value="3">3 min</option>
+                  <option value="5">5 min</option>
+                  <option value="10">10 min</option>
+                </select></label>
+              <label class="set-row">Label speakers live <small>about +US$0.11/hr · from next Start</small>
+                <input type="checkbox" id="label-speakers" class="switch" role="switch" checked></label>
+              <label class="set-row">Brain: this category only <small>When off, Ask Brain also uses your other categories</small>
+                <input type="checkbox" id="this-category-only" class="switch" role="switch"></label>
+
+              <div class="pop-sub">Email</div>
+              <div class="set-block">
+                <div id="gmail-list" class="acct-list"></div>
+                <p id="gmail-none" class="set-note">Connect a Gmail to send recap emails and your weekly digest. MeetWatch can only send, never read your email.</p>
+                <button id="gmail-connect" class="btn sm"><svg class="i"><use href="#i-plus"/></svg>Connect a Gmail</button>
+              </div>
+              <div id="email-more" hidden>
+                <div class="set-label">Send recaps from</div>
+                <div id="category-accounts"></div>
+                <label class="set-row">Weekly digest <small>Mondays 7am · to yourself</small>
+                  <input type="checkbox" id="digest-enabled" class="switch" role="switch"></label>
+                <label class="set-row">Digest account
+                  <select id="digest-account"></select></label>
+                <div class="set-block"><button id="digest-test" class="btn sm">Send a test digest now</button></div>
+              </div>
+              <p id="email-status" class="set-note" role="status"></p>
+            </div>
+          </div>
+          <div class="pop-wrap">
+            <button id="account-button" class="avatar" aria-expanded="false" aria-label="Account">A</button>
+            <div class="popover account-pop" id="account-pop" hidden>
+              <div class="pop-h" id="account-email">Signed in</div>
+              <button id="signout" class="menu-item"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <!-- ===== Meeting tab ===== -->
+      <section id="tab-meeting">
+        <div id="live-remote" class="banner" hidden>
+          <span class="pulse"></span><strong>Live from your other device</strong>
+          <span id="live-remote-status" class="muted"></span>
+        </div>
+
+        <div id="resume" class="banner" hidden>
+          <strong id="resume-text">Unfinished meeting</strong>
+          <span class="grow"></span>
+          <button id="resume-continue" class="btn primary">Resume</button>
+          <button id="resume-end" class="btn">End it &amp; write notes</button>
+        </div>
+
+        <!-- Session bar: what the meeting is, who's in it, and the main controls -->
+        <div class="session">
+          <div class="session-what">
+            <span class="cat-dot" id="category-dot"></span>
+            <select id="category" class="select" aria-label="Category"></select>
+            <select id="meeting-type" class="select" aria-label="Meeting type"></select>
+            <div class="people" id="people">
+              <svg class="i muted" aria-hidden="true"><use href="#i-users"/></svg>
+              <span id="people-chips" class="people-chips"></span>
+              <button id="people-add" class="add-chip" type="button"><svg class="i"><use href="#i-plus"/></svg>Add people</button>
+              <span class="people-in">
+                <input id="people-input" class="people-input" type="text" autocomplete="off" hidden
+                  placeholder="Name – role, then Enter" aria-label="Add a person">
+                <span id="people-suggest" class="suggest" hidden></span>
+              </span>
+              <input id="attendees" type="hidden">
+            </div>
+          </div>
+          <div class="session-actions">
+            <span class="live-state show-live"><span class="pulse"></span>Live <span id="timer" class="muted tabular">0:00</span></span>
+            <span class="live-state show-paused"><span class="dot-paused"></span>Paused <span id="timer-paused" class="muted tabular"></span></span>
+            <span class="meter show-live" aria-label="Sound level"><span id="level"></span></span>
+            <label id="upload-button" class="btn ghost show-idle" title="Calls recorded on your phone, Zoom/Meet/Zoho recordings, or transcripts">
+              <svg class="i"><use href="#i-upload"/></svg><span>Upload</span>
+              <input id="upload" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.mp4,.mov,.txt,.vtt,.srt,.md" hidden>
+            </label>
+            <button id="start" class="btn primary show-idle show-paused"><svg class="i"><use href="#i-mic"/></svg><span id="start-label">Start listening</span></button>
+            <button id="stop" class="btn show-live" disabled><svg class="i"><use href="#i-pause"/></svg>Pause</button>
+            <button id="end" class="btn danger show-live show-paused" disabled><svg class="i"><use href="#i-stop"/></svg>End meeting</button>
+          </div>
+        </div>
+        <div id="cal-bar" class="cal-bar" hidden aria-live="polite"></div>
+        <p id="status" class="status" role="status"></p>
+
+        <!-- Progress while an uploaded file is being turned into a transcript and notes -->
+        <section id="job" class="card job" hidden aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <div class="job-main">
+            <div class="job-head">
+              <strong id="job-title">Working on your file</strong>
+              <span id="job-time" class="job-time">0:00</span>
+            </div>
+            <div id="job-sub" class="job-sub"></div>
+            <div id="job-bar" class="job-bar"><span id="job-fill"></span></div>
+            <ol class="job-steps">
+              <li data-step="upload">Upload</li>
+              <li data-step="transcribe">Transcribe</li>
+              <li data-step="notes">Write notes</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Notes appear here when a meeting ends -->
+        <section id="notes-section" class="card notes-card" hidden>
+          <div class="card-h">
+            <svg class="i gold" aria-hidden="true"><use href="#i-doc"/></svg><h2>Meeting notes</h2>
+            <span class="right toolbar">
+              <button id="notes-copy" class="icon-btn" title="Copy with formatting" aria-label="Copy"><svg class="i"><use href="#i-copy"/></svg></button>
+              <button id="notes-download" class="icon-btn" title="Download as PDF" aria-label="Download"><svg class="i"><use href="#i-download"/></svg></button>
+              <button id="notes-email" class="btn ghost" hidden title="Email a short recap to the attendees (you check it before it's sent)"><svg class="i"><use href="#i-mail"/></svg>Email recap</button>
+              <button id="notes-calendar" class="btn ghost" hidden title="Add a follow-up or deadline from this meeting to your Google Calendar"><svg class="i"><use href="#i-calendar"/></svg>Add to calendar</button>
+              <button id="notes-rewrite" class="btn ghost" hidden title="Write the notes again using the latest people and speaker names"><svg class="i"><use href="#i-refresh"/></svg>Rewrite</button>
+              <button id="notes-retry" class="btn" hidden>Try again</button>
+              <button id="notes-save" class="btn primary"><svg class="i"><use href="#i-check"/></svg>Save changes</button>
+              <button id="notes-discard" class="icon-btn" title="Close — the notes stay saved in the Brain" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+            </span>
+          </div>
+          <p class="card-note" id="notes-status"></p>
+          <div id="notes" class="notes-doc" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Meeting notes"></div>
+        </section>
+
+        <div class="grid">
+          <section class="card transcript-card">
+            <div class="card-h"><svg class="i gold" aria-hidden="true"><use href="#i-transcript"/></svg><h2>Transcript</h2><span class="sub">Saved to your Brain as you go</span></div>
+            <div id="who-is-who" class="who-is-who" hidden></div>
+            <div class="transcript-wrap">
+              <div id="captions" class="transcript" aria-live="polite">
+                <div id="turns" class="turns"><p class="empty">The conversation will appear here once you start listening.</p></div>
+                <span id="final-text" hidden></span>
+                <p id="interim-text" class="interim"></p>
+              </div>
+              <button type="button" id="jump-latest" class="jump-latest">Jump to latest ↓</button>
+            </div>
+          </section>
+
+          <div class="side">
+            <section class="card">
+              <div class="card-h">
+                <svg class="i gold" aria-hidden="true"><use href="#i-spark"/></svg><h2>Insights</h2>
+                <span class="right"><button id="insights-now" class="btn ghost sm"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button></span>
+              </div>
+              <div id="insights" class="insights" aria-live="polite">
+                <p class="empty">Insights appear here automatically while you're listening.</p>
+              </div>
+              <button id="insights-more" class="more-row" hidden></button>
+            </section>
+
+            <section class="card">
+              <div class="card-h"><svg class="i gold" aria-hidden="true"><use href="#i-ask"/></svg><h2>Ask Brain</h2></div>
+              <div id="answer" class="answer" aria-live="polite" hidden></div>
+              <form id="ask-form" class="ask">
+                <input id="question" type="text" placeholder="Ask about this meeting or your Brain…" autocomplete="off" aria-label="Question">
+                <button id="ask-button" type="submit" class="btn primary icon-only" aria-label="Ask"><svg class="i"><use href="#i-send"/></svg></button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Brain tab ===== -->
+      <section id="tab-brain" hidden>
+        <label class="search">
+          <svg class="i"><use href="#i-search"/></svg>
+          <input id="brain-search" type="search" placeholder="Search notes and transcripts…" aria-label="Search the Brain">
+        </label>
+        <div class="filters">
+          <select id="brain-category" class="select" aria-label="Category"><option value="">All categories</option></select>
+          <select id="brain-type" class="select" aria-label="Meeting type"><option value="">All types</option></select>
+          <label class="select date">Since <input id="brain-since" type="date" aria-label="Since date"></label>
+          <span class="seg" role="tablist">
+            <button class="seg-b on" data-panel="notes" role="tab" aria-selected="true">Meeting notes</button>
+            <button class="seg-b" data-panel="context" role="tab" aria-selected="false">Context files</button>
+          </span>
+        </div>
+
+        <div id="panel-notes"><div id="brain-list" class="list"></div></div>
+
+        <div id="panel-context" hidden>
+          <p class="muted intro">Background Claude should know: your team, projects, clients, properties.</p>
+          <div id="context-list" class="list"></div>
+          <details class="card add-context">
+            <summary><svg class="i"><use href="#i-plus"/></svg>Add a context file</summary>
+            <form id="context-form">
+              <label class="field">Name<input id="context-name" type="text" placeholder="e.g. My team" required></label>
+              <label class="field">Applies to<select id="context-category" class="select"><option value="">All categories</option></select></label>
+              <label class="field">What Claude should know<textarea id="context-body" rows="6" required></textarea></label>
+              <button type="submit" class="btn primary">Add</button>
+            </form>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===== Actions tab ===== -->
+      <section id="tab-actions" hidden>
+        <div class="filters">
+          <select id="actions-category" class="select" aria-label="Category"><option value="">All categories</option></select>
+          <select id="actions-show" class="select" aria-label="Show">
+            <option value="open">Open</option>
+            <option value="done">Done</option>
+            <option value="all">All</option>
+          </select>
+          <button id="actions-add" class="btn sm" type="button"><svg class="i"><use href="#i-plus"/></svg>Add action</button>
+        </div>
+        <form id="action-form" class="card action-form" hidden>
+          <label class="field">What needs doing<input id="action-text" type="text" required placeholder="e.g. Send the revised quote to Priya"></label>
+          <div class="action-form-row">
+            <label class="field">Who<input id="action-owner" type="text" placeholder="Me"></label>
+            <label class="field">Due<input id="action-due" type="date"></label>
+            <label class="field">Category<select id="action-category" class="select"><option value="">None</option></select></label>
+          </div>
+          <div class="action-form-row end">
+            <button type="button" id="action-cancel" class="btn">Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </form>
+        <p id="actions-status" class="muted" role="status"></p>
+        <div class="actions-group">
+          <h2 class="actions-h">Mine <span id="mine-count" class="count"></span></h2>
+          <div id="actions-mine" class="action-list"></div>
+        </div>
+        <div class="actions-group">
+          <h2 class="actions-h">Waiting on others <span id="others-count" class="count"></span></h2>
+          <div id="actions-others" class="action-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="vendor/supabase.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
