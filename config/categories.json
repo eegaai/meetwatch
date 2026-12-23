@@ -1,0 +1,53 @@
+{
+  "_comment": "Starting categories, copied into the Brain the first time Arun signs in. After that they live in the database.",
+  "categories": [
+    {
+      "name": "Work",
+      "emoji": "💼",
+      "colour": "#171616",
+      "defaultLiveModel": "claude-haiku-5-5",
+      "defaultNotesModel": "claude-haiku-5-5",
+      "notesSections": [
+        "Decisions",
+        "Blockers",
+        "Action items",
+        "Open questions"
+      ],
+      "meetingTypes": [
+        "Team standup"
+      ]
+    },
+    {
+      "name": "Business",
+      "emoji": "🏢",
+      "colour": "#8E6A22",
+      "defaultLiveModel": "claude-haiku-5-5",
+      "defaultNotesModel": "claude-haiku-5-5",
+      "notesSections": [
+        "Client needs",
+        "Deal numbers",
+        "Follow-ups",
+        "Open questions"
+      ],
+      "meetingTypes": [
+        "Eega AI client",
+        "Property deal"
+      ]
+    },
+    {
+      "name": "Personal",
+      "emoji": "🏠",
+      "colour": "#B78B30",
+      "defaultLiveModel": "claude-haiku-5-5",
+      "defaultNotesModel": "claude-haiku-5-5",
+      "notesSections": [
+        "Summary",
+        "To-dos"
+      ],
+      "meetingTypes": [
+        "Family",
+        "Finance"
+      ]
+    }
+  ]
+}

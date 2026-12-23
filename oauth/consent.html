@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeetWatch — Allow access</title>
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #171616; --body: #2B2826; --muted: #6F675D; --gold: #8E6A22; --cream: #FBF9F6; --card: #FFFFFF; --line: #E7E1D8; --danger: #A23B2A; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: var(--cream); color: var(--ink);
+           font: 16px/1.6 Jost, Arial, sans-serif; padding: 24px; }
+    main { width: 100%; max-width: 460px; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+           padding: 32px 28px; box-shadow: 0 8px 28px rgba(23, 22, 22, .06); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--gold); font-weight: 600; letter-spacing: .02em; margin-bottom: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    h1 { font: 600 30px/1.15 "Cormorant Garamond", Georgia, serif; margin: 0 0 8px; }
+    p { margin: 0 0 14px; color: var(--body); }
+    .muted { color: var(--muted); font-size: 14px; }
+    ul { margin: 0 0 18px; padding-left: 20px; color: var(--body); }
+    li { margin: 4px 0; }
+    .buttons { display: flex; gap: 12px; margin-top: 22px; }
+    button { flex: 1; min-height: 46px; border-radius: 10px; font: 500 16px Jost, Arial, sans-serif; cursor: pointer;
+             border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: background .15s, opacity .15s; }
+    button.primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    button:hover { background: #F3EFE8; } button.primary:hover { background: #2E2B29; }
+    button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    button:disabled { opacity: .5; cursor: default; }
+    .who { background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+    .error { color: var(--danger); }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="../icons/icon-192.png" alt="" width="32" height="32"> MeetWatch</div>
+
+  <section id="loading"><p class="muted">Checking…</p></section>
+
+  <section id="signin" hidden>
+    <h1>Sign in to MeetWatch</h1>
+    <p>An app wants to connect to your MeetWatch. Sign in first so you can decide whether to allow it.</p>
+    <div class="buttons"><button class="primary" id="google">Sign in with Google</button></div>
+  </section>
+
+  <section id="ask" hidden>
+    <h1>Allow <span id="client">this app</span> to use MeetWatch?</h1>
+    <div class="who">Signed in as <strong id="email"></strong></div>
+    <p>It will be able to:</p>
+    <ul>
+      <li>Read your meeting notes, transcripts, action items and context files</li>
+      <li>Look up people in your People book</li>
+      <li>Rename meetings, add context files and tick off actions</li>
+      <li>Send recap emails from your connected Gmail — only after you approve each one</li>
+    </ul>
+    <p class="muted">It can't delete anything. You can disconnect it at any time from the app's settings.</p>
+    <div class="buttons">
+      <button id="deny">Don't allow</button>
+      <button class="primary" id="allow">Allow</button>
+    </div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite" class="muted"></p>
+</main>
+
+<script src="../vendor/supabase.js"></script>
+<script type="module">
+  import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "../config.js";
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = (id) => document.getElementById(id);
+  const authorizationId = new URLSearchParams(location.search).get("authorization_id");
+
+  function show(id) {
+    for (const s of ["loading", "signin", "ask"]) $(s).hidden = s !== id;
+  }
+  function problem(message) {
+    show(null);
+    $("status").className = "error";
+    $("status").textContent = message;
+  }
+
+  async function start() {
+    if (!authorizationId) return problem("This link is missing its details. Please start connecting again from the app.");
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      show("signin");
+      // Coming back from a Google sign-in that was refused (e.g. a Google account that isn't MeetWatch's).
+      const back = new URLSearchParams(location.search + "&" + location.hash.slice(1));
+      if (back.get("error")) {
+        $("status").className = "error";
+        $("status").textContent = back.get("error_code") === "signup_disabled"
+          ? "That Google account isn't your MeetWatch account. Click the button again and choose the Google account you use to sign in to MeetWatch."
+          : "Sign-in didn't work: " + (back.get("error_description") || back.get("error"));
+      }
+      $("google").onclick = () =>
+        supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: location.origin + location.pathname + "?authorization_id=" + encodeURIComponent(authorizationId),
+            queryParams: { prompt: "select_account" }, // always let Arun pick which Google account
+          },
+        });
+      return;
+    }
+
+    const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
+    if (error) return problem("This request has expired or isn't valid. Please start connecting again from the app. (" + error.message + ")");
+    // Already allowed before: go straight back to the app.
+    if (!data.authorization_id && data.redirect_url) return location.assign(data.redirect_url);
+
+    $("client").textContent = data.client?.name || data.client?.client_name || "this app";
+    $("email").textContent = session.user.email;
+    show("ask");
+
+    const decide = async (allow) => {
+      $("allow").disabled = $("deny").disabled = true;
+      $("status").className = "muted";
+      $("status").textContent = allow ? "Connecting…" : "Cancelling…";
+      const r = allow
+        ? await supabase.auth.oauth.approveAuthorization(authorizationId)
+        : await supabase.auth.oauth.denyAuthorization(authorizationId);
+      if (r.error) {
+        $("allow").disabled = $("deny").disabled = false;
+        return problem("That didn't work: " + r.error.message);
+      }
+      $("status").textContent = allow ? "Connected. Returning to the app…" : "Not connected. Returning to the app…";
+    };
+    $("allow").onclick = () => decide(true);
+    $("deny").onclick = () => decide(false);
+  }
+
+  start().catch((err) => problem("Something went wrong: " + err.message));
+</script>
+</body>
+</html>
